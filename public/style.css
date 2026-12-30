@@ -342,6 +342,27 @@ article .row {
 .plans {
   padding: 0 16px 16px;
 }
+.gift {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--pale);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.gift img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.gift p {
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--text);
+}
 h3,
 summary {
   display: flex;
