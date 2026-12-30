@@ -3,6 +3,7 @@ const $$ = (selector) => document.querySelectorAll(selector);
 
 const I18N = {
   pt: {
+    "close": "FECHAR",
     "nav.home": "Página inicial",
     "nav.more": "Mais",
     "profile.more": "Mais informações",
@@ -85,6 +86,7 @@ const I18N = {
     "lang": "Português",
   },
   es: {
+    "close": "CERRAR",
     "nav.home": "Inicio",
     "nav.more": "Más",
     "profile.more": "Más información",
@@ -167,6 +169,7 @@ const I18N = {
     "lang": "Español",
   },
   en: {
+    "close": "CLOSE",
     "nav.home": "Home",
     "nav.more": "More",
     "profile.more": "More information",
@@ -293,6 +296,8 @@ function applyI18n() {
     element.textContent = t(element.dataset.i18n);
   for (const element of $$("[data-i18n-ph]"))
     element.placeholder = t(element.dataset.i18nPh);
+  for (const field of $$("#pay input"))
+    field.setAttribute("aria-label", field.placeholder);
   $("#lang-label").textContent = t("lang");
   $("#theme-label").textContent = document.documentElement.classList.contains("dark")
     ? t("menu.light")
@@ -348,6 +353,12 @@ function setAuthMode(mode) {
   authForm.dataset.mode = mode;
 }
 
+$("#subscribe").addEventListener("close", () => {
+  payForm.reset();
+  $("#pay-email").textContent = "";
+  checkout.hidden = true;
+});
+
 function syncAccount() {
   const button = $("#account");
   if (user) {
@@ -376,8 +387,12 @@ function configureMethods() {
   const pixButton = $('#methods [data-method="pix"]');
   if (pixButton) pixButton.hidden = !brl;
   if (!brl) method = "card";
-  for (const button of $$("#methods [data-method]"))
-    button.classList.toggle("active", button.dataset.method === method);
+  for (const button of $$("#methods [data-method]")) {
+    const selected = button.dataset.method === method;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
+  $("#wallet").hidden = $("#wallet-note").hidden = !geo.plans[plan]?.wallets;
   const card = method === "card";
   $("#card-fields").hidden = !card;
   for (const field of $$("#card-fields input")) field.disabled = !card;
@@ -385,7 +400,7 @@ function configureMethods() {
   doc.hidden = !brl;
   doc.disabled = !brl;
   doc.required = brl && method === "pix";
-  $("#pay-submit").textContent = t("pay.submit", {
+  $("#pay-submit span").textContent = t("pay.submit", {
     v: (geo.plans[plan] || {}).label || "",
   });
 }
@@ -393,6 +408,11 @@ function configureMethods() {
 function showCheckout() {
   method = geo.currency === "BRL" ? "pix" : "card";
   authForm.hidden = true;
+  payForm.reset();
+  $("#pay-email").textContent = user.email;
+  payForm.elements.namedItem("name").value = user.fullName || user.username || "";
+  payForm.elements.phone.value = user.phone || "";
+  $("#subscribe").scrollTop = 0;
   checkout.hidden = false;
   payForm.hidden = false;
   $("#methods").hidden = false;
@@ -404,6 +424,8 @@ function showCheckout() {
 }
 
 function showPix(result) {
+  $("#wallet").hidden = $("#wallet-note").hidden = true;
+  payStatus.textContent = "";
   payForm.hidden = true;
   $("#methods").hidden = true;
   $("#pix-result").hidden = false;
@@ -437,14 +459,25 @@ function splitExpiry(value) {
   return [digits.slice(0, 2), digits.slice(2)].map((part) => part.padStart(2, "0"));
 }
 
+function paymentError(message) {
+  payStatus.dataset.state = "error";
+  payStatus.textContent = message || t("pay.failed");
+  payStatus.scrollIntoView({ block: "nearest" });
+}
+
+$("#wallet").addEventListener("click", submitPay);
+
 async function submitPay(event) {
   event.preventDefault();
+  const wallet = event.currentTarget === $("#wallet");
   const data = Object.fromEntries(new FormData(payForm));
   const button = $("#pay-submit");
-  button.disabled = true;
+  const controls = [button, $("#wallet"), ...$$("#methods button")];
+  for (const control of controls) control.disabled = true;
+  payStatus.dataset.state = "pending";
   payStatus.textContent = t("pay.processing");
   try {
-    let body = {
+    let body = wallet ? { plan, method: "wallet" } : {
       plan,
       method,
       name: data.name,
@@ -452,7 +485,7 @@ async function submitPay(event) {
       doc: data.doc,
       fingerprint: deviceId(),
     };
-    if (method === "card") {
+    if (!wallet && method === "card") {
       if (!sdk) throw new Error(t("pay.sdkMissing"));
       try {
         await sdk.completeAntifraudProfile();
@@ -478,7 +511,13 @@ async function submitPay(event) {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) {
-      payStatus.textContent = result.error || t("pay.failed");
+      paymentError(result.error);
+      return;
+    }
+    if (wallet) {
+      const url = new URL(result.url);
+      if (url.origin !== "https://pay.cakto.com.br") throw Error(t("pay.failed"));
+      location.assign(url.href);
       return;
     }
     if (method === "pix") {
@@ -489,12 +528,12 @@ async function submitPay(event) {
       payStatus.textContent = t("pay.confirmed");
       user = user ? { ...user, subscription: { status: "active" } } : user;
     } else {
-      payStatus.textContent = t("pay.declined");
+      paymentError(t("pay.declined"));
     }
   } catch (error) {
-    payStatus.textContent = error.message || t("pay.failed");
+    paymentError(error.message);
   } finally {
-    button.disabled = false;
+    for (const control of controls) control.disabled = false;
   }
 }
 
@@ -518,6 +557,7 @@ fetch("/api/geo")
     }
     applyI18n();
     renderPlans();
+    if (!checkout.hidden) showCheckout();
   })
   .catch(() => {});
 
