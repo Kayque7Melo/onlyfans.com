@@ -472,12 +472,7 @@ details .blue + .blue {
   margin: auto auto 83px;
 }
 .watermark {
-  position: absolute;
-  left: -30px;
-  top: 10px;
-  font: italic 260px/1 Georgia, serif;
-  opacity: .045;
-  pointer-events: none;
+  display: none;
 }
 .locked .panel {
   color: var(--gray);
