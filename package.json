@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node dev.js",
-    "dev": "node dev.js",
+    "dev": "node scripts/dev.js",
     "build": "node build.js"
   },
   "dependencies": {

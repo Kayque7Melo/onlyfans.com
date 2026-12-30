@@ -2,8 +2,8 @@ import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { config, number } from "./lib/config.js";
-import { renderHtml } from "./lib/render.js";
+import { config, number } from "../lib/config.js";
+import { renderHtml } from "../lib/render.js";
 import {
   me,
   signup,
@@ -13,7 +13,7 @@ import {
   pixStatus,
   webhook,
   json,
-} from "./lib/handlers.js";
+} from "../lib/handlers.js";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const types = {
@@ -44,7 +44,7 @@ for (const file of [
     throw Error("Arquivo inválido em public: " + file);
   files.set("/" + encodeURIComponent(file), [
     type,
-    readFileSync(at("./public/" + file)),
+    readFileSync(at("../public/" + file)),
   ]);
 }
 files.set("/", ["text/html; charset=utf-8", renderHtml()]);

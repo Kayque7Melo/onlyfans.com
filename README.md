@@ -1,6 +1,6 @@
 # Backup da tela de perfil
 
-Use Node.js 22 ou superior. Abra o terminal nesta pasta e execute `npm start`. Acesse http://127.0.0.1:3000. Não há dependências para instalar.
+Use Node.js 22 ou superior. Abra o terminal nesta pasta e execute `npm run dev`. Acesse http://127.0.0.1:3000. Não há dependências para instalar.
 
 Edite o arquivo `.env` e reinicie o servidor para aplicar as alterações. O arquivo `.env.example` contém os padrões.
 
