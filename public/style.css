@@ -901,3 +901,41 @@ dialog > [data-close] {
   #checkout .method { padding-block: 8px; }
   .pay-account, #methods, #wallets { margin-bottom: 10px; }
 }
+
+.plans button[hidden] { display: none; }
+#checkout #market-note {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+#wallets .wallet-paypal { background: #ffda58; color: #003087; }
+#wallets button[data-wallet="international"] { grid-column: 1 / -1; }
+#wallets button:not(.wallet-apple, .wallet-google, .wallet-paypal) {
+  white-space: normal;
+  background: var(--pale);
+  color: var(--text);
+}
+#wallets button:hover { border-color: var(--blue); }
+#checkout:has(#pay[hidden]) #wallets { margin-bottom: 0; }
+
+.member :is(.plans, .locked, .tabs, aside .panel) { display: none; }
+#membership {
+  margin: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--pale);
+  text-align: center;
+  font-weight: 600;
+}
+
+#membership { scroll-margin-top: 80px; }
+#membership :is(a, button) {
+  display: block;
+  padding: 13px;
+  margin: 14px auto 0;
+  background: #007eb5;
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+}

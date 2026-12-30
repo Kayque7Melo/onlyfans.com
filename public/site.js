@@ -3,6 +3,7 @@ const $$ = (selector) => document.querySelectorAll(selector);
 
 const I18N = {
   pt: {
+    "pay.more": "Outras formas de pagamento",
     "close": "FECHAR",
     "nav.home": "Página inicial",
     "nav.more": "Mais",
@@ -33,8 +34,8 @@ const I18N = {
     "sub.title": "SUBSCREVA E OBTENHA ESTES BENEFÍCIOS:",
     "sub.b1": "Acesso total ao conteúdo deste usuário",
     "sub.b2": "Mensagem direta com este usuário",
-    "sub.b3": "Cancele sua assinatura a qualquer momento",
-    "auth.login": "Entrar para assinar",
+    "sub.b3": "Pagamento único, sem renovação automática",
+    "auth.login": "Entrar na conta Kiki Glam",
     "auth.signup": "Criar conta",
     "auth.username": "Nome de usuário",
     "auth.email": "E-mail",
@@ -72,11 +73,11 @@ const I18N = {
     "info.cookies": "Aviso de Cookies",
     "info.cookiesText": "Usamos cookies para manter sua sessão e guardar o tema no navegador. Não há rastreamento.",
     "info.help": "Ajuda e suporte",
-    "info.helpText": "Crie sua conta com e-mail e senha, escolha um plano e pague com PIX ou cartão. O acesso é liberado após a confirmação do pagamento.",
+    "info.helpText": "Crie sua conta com e-mail e senha, escolha um plano e escolha a forma de pagamento. O acesso é liberado após a confirmação do pagamento.",
     "info.privacy": "Privacidade",
     "info.privacyText": "Seu e-mail e senha ficam neste servidor e a senha é guardada de forma criptografada. Os dados de login não são compartilhados.",
     "info.terms": "Termos de Serviço",
-    "info.termsText": "A assinatura pode ser cancelada a qualquer momento. Os pagamentos são processados com segurança pela Cakto.",
+    "info.termsText": "O acesso vale pelo período selecionado e não se renova automaticamente. Os pagamentos são processados com segurança pela Cakto.",
     "info.language": "Idioma",
     "info.languageText": "O idioma e o valor são ajustados automaticamente conforme o país de acesso.",
     "notice.logout": "Sessão encerrada",
@@ -86,6 +87,7 @@ const I18N = {
     "lang": "Português",
   },
   es: {
+    "pay.more": "Otros métodos de pago",
     "close": "CERRAR",
     "nav.home": "Inicio",
     "nav.more": "Más",
@@ -116,8 +118,8 @@ const I18N = {
     "sub.title": "SUSCRÍBETE Y OBTÉN ESTOS BENEFICIOS:",
     "sub.b1": "Acceso total al contenido de este usuario",
     "sub.b2": "Mensaje directo con este usuario",
-    "sub.b3": "Cancela tu suscripción cuando quieras",
-    "auth.login": "Inicia sesión para suscribirte",
+    "sub.b3": "Pago único, sin renovación automática",
+    "auth.login": "Entra en tu cuenta de Kiki Glam",
     "auth.signup": "Crear cuenta",
     "auth.username": "Nombre de usuario",
     "auth.email": "Correo electrónico",
@@ -155,11 +157,11 @@ const I18N = {
     "info.cookies": "Aviso de Cookies",
     "info.cookiesText": "Usamos cookies para mantener tu sesión y guardar el tema en el navegador. No hay rastreo.",
     "info.help": "Ayuda y soporte",
-    "info.helpText": "Crea tu cuenta con correo y contraseña, elige un plan y paga con PIX o tarjeta. El acceso se libera tras confirmar el pago.",
+    "info.helpText": "Crea tu cuenta con correo y contraseña, elige un plan y elige el método de pago. El acceso se libera tras confirmar el pago.",
     "info.privacy": "Privacidad",
     "info.privacyText": "Tu correo y contraseña se guardan en este servidor y la contraseña se almacena cifrada. Los datos de acceso no se comparten.",
     "info.terms": "Términos del Servicio",
-    "info.termsText": "La suscripción puede cancelarse en cualquier momento. Los pagos son procesados de forma segura por Cakto.",
+    "info.termsText": "El acceso no se renueva automáticamente. Los pagos son procesados de forma segura por Cakto.",
     "info.language": "Idioma",
     "info.languageText": "El idioma y el valor se ajustan automáticamente según el país de acceso.",
     "notice.logout": "Sesión cerrada",
@@ -169,6 +171,7 @@ const I18N = {
     "lang": "Español",
   },
   en: {
+    "pay.more": "Other payment methods",
     "close": "CLOSE",
     "nav.home": "Home",
     "nav.more": "More",
@@ -199,8 +202,8 @@ const I18N = {
     "sub.title": "SUBSCRIBE AND GET THESE BENEFITS:",
     "sub.b1": "Full access to this user's content",
     "sub.b2": "Direct message with this user",
-    "sub.b3": "Cancel your subscription anytime",
-    "auth.login": "Sign in to subscribe",
+    "sub.b3": "One payment, no automatic renewal",
+    "auth.login": "Sign in to Kiki Glam",
     "auth.signup": "Create account",
     "auth.username": "Username",
     "auth.email": "Email",
@@ -238,11 +241,11 @@ const I18N = {
     "info.cookies": "Cookie Notice",
     "info.cookiesText": "We use cookies to keep your session and store the theme in your browser. There is no tracking.",
     "info.help": "Help and support",
-    "info.helpText": "Create your account with email and password, pick a plan and pay with PIX or card. Access is granted after the payment is confirmed.",
+    "info.helpText": "Create your account with email and password, pick a plan and select a payment method. Access is granted after the payment is confirmed.",
     "info.privacy": "Privacy",
     "info.privacyText": "Your email and password are stored on this server and the password is kept encrypted. Login data is not shared.",
     "info.terms": "Terms of Service",
-    "info.termsText": "The subscription can be cancelled at any time. Payments are securely processed by Cakto.",
+    "info.termsText": "Access does not renew automatically. Payments are securely processed by Cakto.",
     "info.language": "Language",
     "info.languageText": "The language and price are adjusted automatically based on your country.",
     "notice.logout": "Signed out",
@@ -291,7 +294,7 @@ const deviceId = () => {
 
 function applyI18n() {
   document.documentElement.lang =
-    geo.language === "pt" ? "pt-BR" : geo.language === "es" ? "es" : "en";
+    geo.language === "en" ? "en" : geo.language + "-" + geo.country;
   for (const element of $$("[data-i18n]"))
     element.textContent = t(element.dataset.i18n);
   for (const element of $$("[data-i18n-ph]"))
@@ -307,7 +310,7 @@ function applyI18n() {
 function renderPlans() {
   for (const button of $$("[data-dialog='subscribe'][data-plan]")) {
     const info = geo.plans[button.dataset.plan];
-    if (!info) continue;
+    if (!info) { button.hidden = true; continue; }
     const name = button.querySelector(".plan-name");
     const total = button.querySelector(".plan-total");
     const monthly = button.querySelector(".plan-monthly");
@@ -360,6 +363,39 @@ $("#subscribe").addEventListener("close", () => {
 });
 
 function syncAccount() {
+  const active = Boolean(user?.subscription);
+  document.body.classList.toggle("member", active);
+  const membership = $("#membership");
+  membership.hidden = !active;
+  membership.textContent = "";
+  if (active) {
+    const until = { pt: "Acesso ativo até", es: "Acceso activo hasta", en: "Access active until" };
+    const expiry = new Date(user.subscription.expiresAt);
+    membership.textContent = (until[geo.language] || until.en) + " " + expiry.toLocaleDateString(document.documentElement.lang);
+    if ($("#subscribe").open) {
+      $("#subscribe").close();
+      membership.scrollIntoView({ block: "center" });
+    }
+    const link = document.createElement("a");
+    link.href = "/api/me?access=telegram";
+    link.rel = "noreferrer";
+    link.target = "_blank";
+    link.textContent = { pt: "Entrar no Telegram", es: "Entrar en Telegram", en: "Join on Telegram" }[geo.language];
+    membership.append(link);
+    sessionStorage.removeItem("payment-started");
+  }
+  if (!active && returning && Date.now() - Number(sessionStorage.getItem("payment-started")) < 180000) {
+    membership.hidden = false;
+    const waiting = { pt: "Aguardando confirmação do pagamento.", es: "Esperando la confirmación del pago.", en: "Waiting for payment confirmation." };
+    const signIn = { pt: "Entre com sua conta Kiki Glam para acessar o Telegram.", es: "Entra en tu cuenta de Kiki Glam para acceder a Telegram.", en: "Sign in to Kiki Glam to access Telegram." };
+    membership.textContent = (user ? waiting : signIn)[geo.language];
+    if (!user) {
+      const login = document.createElement("button");
+      login.textContent = t("menu.login");
+      login.dataset.dialog = "subscribe";
+      membership.append(login);
+    }
+  }
   const button = $("#account");
   if (user) {
     button.querySelector("span").textContent = "@" + user.username + " · " + t("menu.logout");
@@ -392,7 +428,22 @@ function configureMethods() {
     button.classList.toggle("active", selected);
     button.setAttribute("aria-pressed", String(selected));
   }
-  $("#wallets").hidden = !geo.plans[plan]?.wallets;
+  const info = geo.plans[plan];
+  const available = info?.methods || [];
+  for (const button of walletButtons) {
+    button.hidden = !available.includes(button.dataset.wallet);
+    const provider = button.textContent.replace("↗", "").trim();
+    button.setAttribute("aria-label", provider + " — Cakto");
+  }
+  $("#wallets").hidden = !available.length;
+  const international = available.includes("credit_card");
+  $("#methods").hidden = payForm.hidden = international;
+  const note = $("#market-note");
+  note.hidden = !international;
+  const place = { PT: "Portugal", ES: "España", MX: "México" }[geo.country];
+  note.textContent = !international ? "" : geo.country === "PT"
+    ? place + " · Preço base " + info.baseLabel + ". Total em euros com taxas e impostos no checkout. PayPal em USD."
+    : place + " · Precio base " + info.baseLabel + ". Total en " + geo.localCurrency + " con cargos e impuestos en el checkout. PayPal en USD.";
   const card = method === "card";
   $("#card-fields").hidden = !card;
   for (const field of $$("#card-fields input")) field.disabled = !card;
@@ -445,6 +496,11 @@ function showPix(result) {
 }
 
 async function renderSubscribe() {
+  if (user?.subscription) return syncAccount();
+  if (returning && user && !$("#membership").hidden) {
+    $("#subscribe").close();
+    return syncAccount();
+  }
   if (!user) {
     checkout.hidden = true;
     authForm.hidden = false;
@@ -470,15 +526,15 @@ for (const button of walletButtons) button.addEventListener("click", submitPay);
 
 async function submitPay(event) {
   event.preventDefault();
-  const wallet = event.currentTarget !== payForm;
-  const data = Object.fromEntries(new FormData(payForm));
+  const wallet = event.currentTarget.dataset.wallet;
+  const data = wallet ? {} : Object.fromEntries(new FormData(payForm));
   const button = $("#pay-submit");
   const controls = [button, ...walletButtons, ...$$("#methods button")];
   for (const control of controls) control.disabled = true;
   payStatus.dataset.state = "pending";
   payStatus.textContent = t("pay.processing");
   try {
-    let body = wallet ? { plan, method: "wallet" } : {
+    let body = wallet ? { plan, method: "wallet", wallet } : {
       plan,
       method,
       name: data.name,
@@ -518,16 +574,19 @@ async function submitPay(event) {
     if (wallet) {
       const url = new URL(result.url);
       if (url.origin !== "https://pay.cakto.com.br") throw Error(t("pay.failed"));
+      sessionStorage.setItem("payment-started", String(Date.now()));
       location.assign(url.href);
       return;
     }
     if (method === "pix") {
       showPix(result);
+      sessionStorage.setItem("payment-started", String(Date.now()));
+      scheduleRefresh();
       return;
     }
     if (result.status === "paid") {
       payStatus.textContent = t("pay.confirmed");
-      user = user ? { ...user, subscription: { status: "active" } } : user;
+      await refreshAccount();
     } else {
       paymentError(t("pay.declined"));
     }
@@ -545,7 +604,7 @@ addEventListener("scroll", update, { passive: true });
 addEventListener("resize", update);
 document.fonts.ready.then(update);
 
-fetch("/api/geo")
+const locationReady = fetch("/api/geo")
   .then((response) => response.json())
   .then((data) => {
     geo = data;
@@ -558,17 +617,50 @@ fetch("/api/geo")
     }
     applyI18n();
     renderPlans();
+    syncAccount();
     if (!checkout.hidden) showCheckout();
   })
   .catch(() => {});
 
-fetch("/api/me")
-  .then((response) => response.json())
-  .then((data) => {
-    user = data.user;
+let refreshTimer;
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  const started = Number(sessionStorage.getItem("payment-started"));
+  if (started && Date.now() - started < 180000 && !user?.subscription && !document.hidden)
+    refreshTimer = setTimeout(refreshAccount, 5000);
+}
+
+async function refreshAccount() {
+  const current = user;
+  try {
+    const response = await fetch("/api/me", { cache: "no-store" });
+    if (!response.ok) return;
+    const result = await response.json();
+    if (current !== user) return;
+    user = result.user;
     syncAccount();
-  })
-  .catch(() => {});
+  } catch {
+    // Preserve the current session when connectivity drops.
+  } finally {
+    scheduleRefresh();
+  }
+}
+
+const returning = new URLSearchParams(location.search).get("pagamento") === "retorno";
+if (returning) {
+  sessionStorage.setItem("payment-started", String(Date.now()));
+  history.replaceState(null, "", "/#membership");
+}
+const accountReady = refreshAccount();
+addEventListener("pageshow", event => {
+  if (event.persisted) {
+    payStatus.textContent = "";
+    refreshAccount();
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && sessionStorage.getItem("payment-started")) refreshAccount();
+});
 
 $("#auth-toggle").addEventListener("click", () =>
   setAuthMode(authForm.dataset.mode === "signup" ? "login" : "signup"),
@@ -649,6 +741,7 @@ document.addEventListener("click", async (event) => {
   }
   if (data.dialog) {
     if (data.dialog === "subscribe") {
+      await Promise.all([locationReady, accountReady]);
       plan = data.plan || "1";
       show(data.dialog);
       await renderSubscribe();
