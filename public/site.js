@@ -392,7 +392,7 @@ function configureMethods() {
     button.classList.toggle("active", selected);
     button.setAttribute("aria-pressed", String(selected));
   }
-  $("#wallet").hidden = $("#wallet-note").hidden = !geo.plans[plan]?.wallets;
+  $("#wallets").hidden = !geo.plans[plan]?.wallets;
   const card = method === "card";
   $("#card-fields").hidden = !card;
   for (const field of $$("#card-fields input")) field.disabled = !card;
@@ -424,7 +424,7 @@ function showCheckout() {
 }
 
 function showPix(result) {
-  $("#wallet").hidden = $("#wallet-note").hidden = true;
+  $("#wallets").hidden = true;
   payStatus.textContent = "";
   payForm.hidden = true;
   $("#methods").hidden = true;
@@ -465,14 +465,15 @@ function paymentError(message) {
   payStatus.scrollIntoView({ block: "nearest" });
 }
 
-$("#wallet").addEventListener("click", submitPay);
+const walletButtons = $$("#wallets button");
+for (const button of walletButtons) button.addEventListener("click", submitPay);
 
 async function submitPay(event) {
   event.preventDefault();
-  const wallet = event.currentTarget === $("#wallet");
+  const wallet = event.currentTarget !== payForm;
   const data = Object.fromEntries(new FormData(payForm));
   const button = $("#pay-submit");
-  const controls = [button, $("#wallet"), ...$$("#methods button")];
+  const controls = [button, ...walletButtons, ...$$("#methods button")];
   for (const control of controls) control.disabled = true;
   payStatus.dataset.state = "pending";
   payStatus.textContent = t("pay.processing");
