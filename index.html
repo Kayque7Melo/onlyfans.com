@@ -39,12 +39,12 @@
     </article>
     <section class="plans">
       <h3>ASSINATURA</h3>
-      <button class="blue" data-dialog="subscribe"><span>ASSINAR</span><span>{{monthly}}</span></button>
+      <button class="blue" data-dialog="subscribe" data-plan="1"><span>ASSINAR</span><span>{{monthly}}</span></button>
       <details open>
         <summary>PACOTES DE ASSINATURA {{i-arrow-down}}</summary>
-        <button class="blue" data-dialog="subscribe"><span>{{plan3}}</span><span>total de {{total3}}</span></button>
-        <button class="blue" data-dialog="subscribe"><span>{{plan6}}</span><span>total de {{total6}}</span></button>
-        <button class="blue" data-dialog="subscribe"><span>{{plan12}}</span><span>total de {{total12}}</span></button>
+        <button class="blue" data-dialog="subscribe" data-plan="3"><span>{{plan3}}</span><span>total de {{total3}}</span></button>
+        <button class="blue" data-dialog="subscribe" data-plan="6"><span>{{plan6}}</span><span>total de {{total6}}</span></button>
+        <button class="blue" data-dialog="subscribe" data-plan="12"><span>{{plan12}}</span><span>total de {{total12}}</span></button>
       </details>
     </section>
     <div class="tabs">
@@ -56,12 +56,12 @@
       {{i-locked}}
       <div class="panel">
         <div>{{i-post2}}<span id="count">{{POSTAGENS}}</span> • {{i-image}}<span title="Fotos">{{FOTOS}}</span> • {{i-video}}<span title="Vídeos">{{VIDEOS}}</span>{{i-locked}}</div>
-        <button class="blue" id="unlock" data-dialog="subscribe">INSCREVA-TE PARA VER AS PUBLICAÇÕES DO UTILIZADOR</button>
+        <button class="blue" id="unlock" data-dialog="subscribe" data-plan="1">INSCREVA-TE PARA VER AS PUBLICAÇÕES DO UTILIZADOR</button>
       </div>
     </section>
   </main>
   <aside>
-    <div class="panel"><h3>ASSINATURA</h3><button class="blue" data-dialog="subscribe"><span>ASSINAR</span><span>{{monthly}}</span></button></div>
+    <div class="panel"><h3>ASSINATURA</h3><button class="blue" data-dialog="subscribe" data-plan="1"><span>ASSINAR</span><span>{{monthly}}</span></button></div>
     <footer><button data-info="privacy">Privacidade</button> • <button data-info="cookies">Aviso de Cookies</button><br><button data-info="terms">Termos de Serviço</button></footer>
   </aside>
 </div>
@@ -71,23 +71,30 @@
   <button data-info="help">{{i-support}}Ajuda e suporte</button>
   <button id="theme">{{i-theme-dark}}<span>Modo noturno</span></button>
   <button data-info="language">{{i-language}}Português{{i-arrow-down}}</button>
-  <button data-dialog="subscribe">{{i-profile}}Iniciar sessão</button>
+  <button id="account" data-dialog="subscribe">{{i-profile}}Iniciar sessão</button>
 </dialog>
-<dialog id="subscribe" aria-label="Prévia da assinatura">
+<dialog id="subscribe" aria-label="Assinatura">
   <img class="cover" src="/{{CAPA}}" alt="">
   <div class="identity"><img class="avatar" src="/{{AVATAR}}" alt=""><div><h2>{{NOME}}{{badge}}</h2><p class="handle">@{{USUARIO}}</p></div></div>
   <div class="benefits">
     <h3>SUBSCREVA E OBTENHA ESTES BENEFÍCIOS:</h3>
     <p>Acesso total ao conteúdo deste usuário</p><p>Mensagem direta com este usuário</p><p>Cancele sua assinatura a qualquer momento</p>
   </div>
-  <div class="preview">
-    <strong>Faça login para se inscrever</strong>
-    <div class="email">E-mail</div>
-    <button disabled>PRÓXIMO</button>
-    <p>Prévia local · Login e pagamentos desativados.<br><span id="selected"></span></p>
-    <button disabled>Inscreva-se no OnlyFans</button>
-    <button disabled class="social"><b>𝕏</b>LOGIN COM X</button>
-    <button disabled class="social google"><b>G</b>INICIAR SESSÃO COM O GOOGLE</button>
+  <form id="auth" class="preview">
+    <strong id="auth-title">Entrar para assinar</strong>
+    <input id="auth-username" name="username" type="text" autocomplete="username" placeholder="Nome de usuário" hidden>
+    <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="E-mail" required>
+    <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <button class="blue" id="auth-submit" type="submit">ENTRAR</button>
+    <p id="auth-error"></p>
+    <p class="switch">Não tem conta? <button id="auth-toggle" type="button">Criar conta</button></p>
+  </form>
+  <div id="checkout" class="preview" hidden>
+    <strong id="checkout-plan">Pagamento via PIX</strong>
+    <img id="qr" alt="QR Code PIX" hidden>
+    <input id="pix" readonly placeholder="Código PIX copia e cola">
+    <button class="blue" id="copy" type="button" disabled>COPIAR CÓDIGO PIX</button>
+    <p id="pay-status"></p>
   </div>
   <button data-close>FECHAR</button>
 </dialog>
