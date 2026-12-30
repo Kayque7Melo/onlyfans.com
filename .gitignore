@@ -4,5 +4,7 @@
 *.zip
 /Assents/
 /public/perfil.png
+/public/index.html
 /data/
 node_modules/
+.vercel

@@ -3,7 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.3"
   },
   "engines": {
     "node": ">=22"
