@@ -1,145 +1,526 @@
 const $ = (selector) => document.querySelector(selector);
-const cookies = $("#cookies");
-const header = $("header");
-const bio = $("#bio");
-const expand = $("#expand");
+const $$ = (selector) => document.querySelectorAll(selector);
+
+const I18N = {
+  pt: {
+    "nav.home": "Página inicial",
+    "nav.more": "Mais",
+    "profile.more": "Mais informações",
+    "profile.less": "Menos informações",
+    "plan.title": "ASSINATURA",
+    "plan.subscribe": "ASSINAR",
+    "plan.packages": "PACOTES DE ASSINATURA",
+    "plan.1": "1 mês",
+    "plan.3": "3 meses",
+    "plan.6": "6 meses",
+    "plan.12": "12 meses",
+    "plan.months": "{n} MESES ({d}% de desconto)",
+    "plan.total": "total de {v}",
+    "plan.perMonth": "por mês",
+    "tab.posts": "POSTAGEM",
+    "tab.media": "MÍDIA",
+    "locked.posts": "INSCREVA-TE PARA VER AS PUBLICAÇÕES DO UTILIZADOR",
+    "locked.media": "INSCREVA-TE PARA VER A MÍDIA DO UTILIZADOR",
+    "footer.privacy": "Privacidade",
+    "footer.cookies": "Aviso de Cookies",
+    "footer.terms": "Termos de Serviço",
+    "menu.help": "Ajuda e suporte",
+    "menu.dark": "Modo noturno",
+    "menu.light": "Modo claro",
+    "menu.login": "Iniciar sessão",
+    "menu.logout": "Sair",
+    "sub.title": "SUBSCREVA E OBTENHA ESTES BENEFÍCIOS:",
+    "sub.b1": "Acesso total ao conteúdo deste usuário",
+    "sub.b2": "Mensagem direta com este usuário",
+    "sub.b3": "Cancele sua assinatura a qualquer momento",
+    "auth.login": "Entrar para assinar",
+    "auth.signup": "Criar conta",
+    "auth.username": "Nome de usuário",
+    "auth.email": "E-mail",
+    "auth.password": "Senha",
+    "auth.submitLogin": "ENTRAR",
+    "auth.submitSignup": "CRIAR CONTA",
+    "auth.noAccount": "Não tem conta? ",
+    "auth.hasAccount": "Já tem conta? ",
+    "auth.toggleLogin": "Entrar",
+    "auth.toggleSignup": "Criar conta",
+    "pay.pix": "PIX",
+    "pay.pixHint": "Aprovação imediata",
+    "pay.card": "Cartão de Crédito",
+    "pay.cardHint": "Pague em segundos",
+    "pay.name": "Nome completo",
+    "pay.phone": "Telefone (WhatsApp)",
+    "pay.doc": "CPF",
+    "pay.cardNumber": "Número do cartão",
+    "pay.expiry": "MM/AA",
+    "pay.cvv": "CVV",
+    "pay.submit": "PAGAR {v}",
+    "pay.processing": "Processando o pagamento…",
+    "pay.waiting": "Aguardando o pagamento do PIX. O acesso é liberado após a confirmação.",
+    "pay.confirmed": "Pagamento confirmado! Sua assinatura está ativa.",
+    "pay.declined": "Pagamento não autorizado. Verifique os dados do cartão e tente novamente.",
+    "pay.failed": "Não foi possível concluir o pagamento.",
+    "pay.sdkMissing": "Não foi possível carregar o pagamento por cartão.",
+    "pay.copy": "COPIAR CÓDIGO PIX",
+    "pay.copied": "CÓDIGO COPIADO!",
+    "pay.pixCode": "PIX copia e cola",
+    "cookies.text": "Usamos cookies para o funcionamento deste site. Consulte nosso",
+    "cookies.link": "Aviso de Cookies",
+    "cookies.necessary": "SOMENTE COOKIES NECESSÁRIOS",
+    "cookies.all": "ACEITAR TUDO",
+    "info.cookies": "Aviso de Cookies",
+    "info.cookiesText": "Usamos cookies para manter sua sessão e guardar o tema no navegador. Não há rastreamento.",
+    "info.help": "Ajuda e suporte",
+    "info.helpText": "Crie sua conta com e-mail e senha, escolha um plano e pague com PIX ou cartão. O acesso é liberado após a confirmação do pagamento.",
+    "info.privacy": "Privacidade",
+    "info.privacyText": "Seu e-mail e senha ficam neste servidor e a senha é guardada de forma criptografada. Os dados de login não são compartilhados.",
+    "info.terms": "Termos de Serviço",
+    "info.termsText": "A assinatura pode ser cancelada a qualquer momento. Os pagamentos são processados com segurança pela Cakto.",
+    "info.language": "Idioma",
+    "info.languageText": "O idioma e o valor são ajustados automaticamente conforme o país de acesso.",
+    "notice.logout": "Sessão encerrada",
+    "notice.logoutText": "Você saiu da sua conta.",
+    "notice.copied": "Link copiado",
+    "notice.share": "Compartilhar perfil",
+    "lang": "Português",
+  },
+  es: {
+    "nav.home": "Inicio",
+    "nav.more": "Más",
+    "profile.more": "Más información",
+    "profile.less": "Menos información",
+    "plan.title": "SUSCRIPCIÓN",
+    "plan.subscribe": "SUSCRIBIRSE",
+    "plan.packages": "PAQUETES DE SUSCRIPCIÓN",
+    "plan.1": "1 mes",
+    "plan.3": "3 meses",
+    "plan.6": "6 meses",
+    "plan.12": "12 meses",
+    "plan.months": "{n} MESES ({d}% de descuento)",
+    "plan.total": "total de {v}",
+    "plan.perMonth": "por mes",
+    "tab.posts": "PUBLICACIÓN",
+    "tab.media": "MEDIO",
+    "locked.posts": "SUSCRÍBETE PARA VER LAS PUBLICACIONES DEL USUARIO",
+    "locked.media": "SUSCRÍBETE PARA VER EL CONTENIDO DEL USUARIO",
+    "footer.privacy": "Privacidad",
+    "footer.cookies": "Aviso de Cookies",
+    "footer.terms": "Términos del Servicio",
+    "menu.help": "Ayuda y soporte",
+    "menu.dark": "Modo oscuro",
+    "menu.light": "Modo claro",
+    "menu.login": "Iniciar sesión",
+    "menu.logout": "Salir",
+    "sub.title": "SUSCRÍBETE Y OBTÉN ESTOS BENEFICIOS:",
+    "sub.b1": "Acceso total al contenido de este usuario",
+    "sub.b2": "Mensaje directo con este usuario",
+    "sub.b3": "Cancela tu suscripción cuando quieras",
+    "auth.login": "Inicia sesión para suscribirte",
+    "auth.signup": "Crear cuenta",
+    "auth.username": "Nombre de usuario",
+    "auth.email": "Correo electrónico",
+    "auth.password": "Contraseña",
+    "auth.submitLogin": "ENTRAR",
+    "auth.submitSignup": "CREAR CUENTA",
+    "auth.noAccount": "¿No tienes cuenta? ",
+    "auth.hasAccount": "¿Ya tienes cuenta? ",
+    "auth.toggleLogin": "Entrar",
+    "auth.toggleSignup": "Crear cuenta",
+    "pay.pix": "PIX",
+    "pay.pixHint": "Aprobación inmediata",
+    "pay.card": "Tarjeta de Crédito",
+    "pay.cardHint": "Paga en segundos",
+    "pay.name": "Nombre completo",
+    "pay.phone": "Teléfono (WhatsApp)",
+    "pay.doc": "Documento",
+    "pay.cardNumber": "Número de tarjeta",
+    "pay.expiry": "MM/AA",
+    "pay.cvv": "CVV",
+    "pay.submit": "PAGAR {v}",
+    "pay.processing": "Procesando el pago…",
+    "pay.waiting": "Esperando el pago PIX. El acceso se libera tras la confirmación.",
+    "pay.confirmed": "¡Pago confirmado! Tu suscripción está activa.",
+    "pay.declined": "Pago no autorizado. Revisa los datos de la tarjeta e inténtalo de nuevo.",
+    "pay.failed": "No fue posible completar el pago.",
+    "pay.sdkMissing": "No fue posible cargar el pago con tarjeta.",
+    "pay.copy": "COPIAR CÓDIGO PIX",
+    "pay.copied": "¡CÓDIGO COPIADO!",
+    "pay.pixCode": "PIX copia y pega",
+    "cookies.text": "Usamos cookies para el funcionamiento de este sitio. Consulta nuestro",
+    "cookies.link": "Aviso de Cookies",
+    "cookies.necessary": "SOLO COOKIES NECESARIAS",
+    "cookies.all": "ACEPTAR TODO",
+    "info.cookies": "Aviso de Cookies",
+    "info.cookiesText": "Usamos cookies para mantener tu sesión y guardar el tema en el navegador. No hay rastreo.",
+    "info.help": "Ayuda y soporte",
+    "info.helpText": "Crea tu cuenta con correo y contraseña, elige un plan y paga con PIX o tarjeta. El acceso se libera tras confirmar el pago.",
+    "info.privacy": "Privacidad",
+    "info.privacyText": "Tu correo y contraseña se guardan en este servidor y la contraseña se almacena cifrada. Los datos de acceso no se comparten.",
+    "info.terms": "Términos del Servicio",
+    "info.termsText": "La suscripción puede cancelarse en cualquier momento. Los pagos son procesados de forma segura por Cakto.",
+    "info.language": "Idioma",
+    "info.languageText": "El idioma y el valor se ajustan automáticamente según el país de acceso.",
+    "notice.logout": "Sesión cerrada",
+    "notice.logoutText": "Has salido de tu cuenta.",
+    "notice.copied": "Enlace copiado",
+    "notice.share": "Compartir perfil",
+    "lang": "Español",
+  },
+  en: {
+    "nav.home": "Home",
+    "nav.more": "More",
+    "profile.more": "More information",
+    "profile.less": "Less information",
+    "plan.title": "SUBSCRIPTION",
+    "plan.subscribe": "SUBSCRIBE",
+    "plan.packages": "SUBSCRIPTION PACKAGES",
+    "plan.1": "1 month",
+    "plan.3": "3 months",
+    "plan.6": "6 months",
+    "plan.12": "12 months",
+    "plan.months": "{n} MONTHS ({d}% off)",
+    "plan.total": "total of {v}",
+    "plan.perMonth": "per month",
+    "tab.posts": "POST",
+    "tab.media": "MEDIA",
+    "locked.posts": "SUBSCRIBE TO SEE THIS USER'S POSTS",
+    "locked.media": "SUBSCRIBE TO SEE THIS USER'S MEDIA",
+    "footer.privacy": "Privacy",
+    "footer.cookies": "Cookie Notice",
+    "footer.terms": "Terms of Service",
+    "menu.help": "Help and support",
+    "menu.dark": "Dark mode",
+    "menu.light": "Light mode",
+    "menu.login": "Sign in",
+    "menu.logout": "Sign out",
+    "sub.title": "SUBSCRIBE AND GET THESE BENEFITS:",
+    "sub.b1": "Full access to this user's content",
+    "sub.b2": "Direct message with this user",
+    "sub.b3": "Cancel your subscription anytime",
+    "auth.login": "Sign in to subscribe",
+    "auth.signup": "Create account",
+    "auth.username": "Username",
+    "auth.email": "Email",
+    "auth.password": "Password",
+    "auth.submitLogin": "SIGN IN",
+    "auth.submitSignup": "CREATE ACCOUNT",
+    "auth.noAccount": "Don't have an account? ",
+    "auth.hasAccount": "Already have an account? ",
+    "auth.toggleLogin": "Sign in",
+    "auth.toggleSignup": "Create account",
+    "pay.pix": "PIX",
+    "pay.pixHint": "Instant approval",
+    "pay.card": "Credit Card",
+    "pay.cardHint": "Pay in seconds",
+    "pay.name": "Full name",
+    "pay.phone": "Phone (WhatsApp)",
+    "pay.doc": "Document",
+    "pay.cardNumber": "Card number",
+    "pay.expiry": "MM/YY",
+    "pay.cvv": "CVV",
+    "pay.submit": "PAY {v}",
+    "pay.processing": "Processing payment…",
+    "pay.waiting": "Waiting for the PIX payment. Access is granted after confirmation.",
+    "pay.confirmed": "Payment confirmed! Your subscription is active.",
+    "pay.declined": "Payment not authorized. Check your card details and try again.",
+    "pay.failed": "We couldn't complete the payment.",
+    "pay.sdkMissing": "We couldn't load card payment.",
+    "pay.copy": "COPY PIX CODE",
+    "pay.copied": "CODE COPIED!",
+    "pay.pixCode": "PIX copy and paste",
+    "cookies.text": "We use cookies to run this site. See our",
+    "cookies.link": "Cookie Notice",
+    "cookies.necessary": "NECESSARY COOKIES ONLY",
+    "cookies.all": "ACCEPT ALL",
+    "info.cookies": "Cookie Notice",
+    "info.cookiesText": "We use cookies to keep your session and store the theme in your browser. There is no tracking.",
+    "info.help": "Help and support",
+    "info.helpText": "Create your account with email and password, pick a plan and pay with PIX or card. Access is granted after the payment is confirmed.",
+    "info.privacy": "Privacy",
+    "info.privacyText": "Your email and password are stored on this server and the password is kept encrypted. Login data is not shared.",
+    "info.terms": "Terms of Service",
+    "info.termsText": "The subscription can be cancelled at any time. Payments are securely processed by Cakto.",
+    "info.language": "Language",
+    "info.languageText": "The language and price are adjusted automatically based on your country.",
+    "notice.logout": "Signed out",
+    "notice.logoutText": "You have signed out of your account.",
+    "notice.copied": "Link copied",
+    "notice.share": "Share profile",
+    "lang": "English",
+  },
+};
+
 const authForm = $("#auth");
-const authToggle = $("#auth-toggle");
+const payForm = $("#pay");
 const checkout = $("#checkout");
 const qr = $("#qr");
 const pixField = $("#pix");
 const copy = $("#copy");
 const payStatus = $("#pay-status");
-const planNames = { "1": "1 mês", "3": "3 meses", "6": "6 meses", "12": "12 meses" };
+const pixStatus = $("#pix-status");
+
+let geo = { country: "BR", language: "pt", currency: "BRL", clientId: "", plans: {} };
 let user = null;
 let plan = "1";
-let poll;
-const info = {
-  cookies: [
-    "Aviso de Cookies",
-    "Usamos cookies para manter sua sessão e guardar o tema no navegador. Não há rastreamento.",
-  ],
-  help: [
-    "Ajuda e suporte",
-    "Crie sua conta com e-mail e senha, escolha um plano e pague com PIX. O acesso é liberado após a confirmação do pagamento.",
-  ],
-  privacy: [
-    "Privacidade",
-    "Seu e-mail e senha ficam neste servidor e a senha é guardada de forma criptografada. Os dados de login não são compartilhados.",
-  ],
-  terms: [
-    "Termos de Serviço",
-    "A assinatura é cobrada via PIX pela TichuPay e pode ser cancelada a qualquer momento.",
-  ],
-  language: ["Idioma", "Português é o idioma disponível nesta prévia."],
+let method = "pix";
+let sdk = null;
+let antifraudStarted = false;
+
+const t = (key, vars) => {
+  const dict = I18N[geo.language] || I18N.pt;
+  let text = dict[key] ?? I18N.pt[key] ?? "";
+  if (vars)
+    for (const [k, v] of Object.entries(vars))
+      text = text.replaceAll("{" + k + "}", v);
+  return text;
 };
+
+const planLabel = () => t("plan." + plan);
+
+const deviceId = () => {
+  let id = localStorage.getItem("device");
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("device", id);
+  }
+  return id;
+};
+
+function applyI18n() {
+  document.documentElement.lang =
+    geo.language === "pt" ? "pt-BR" : geo.language === "es" ? "es" : "en";
+  for (const element of $$("[data-i18n]"))
+    element.textContent = t(element.dataset.i18n);
+  for (const element of $$("[data-i18n-ph]"))
+    element.placeholder = t(element.dataset.i18nPh);
+  $("#lang-label").textContent = t("lang");
+  $("#theme-label").textContent = document.documentElement.classList.contains("dark")
+    ? t("menu.light")
+    : t("menu.dark");
+}
+
+function renderPlans() {
+  for (const button of $$("[data-dialog='subscribe'][data-plan]")) {
+    const info = geo.plans[button.dataset.plan];
+    if (!info) continue;
+    const name = button.querySelector(".plan-name");
+    const total = button.querySelector(".plan-total");
+    const monthly = button.querySelector(".plan-monthly");
+    if (monthly) monthly.textContent = info.label + " " + t("plan.perMonth");
+    if (name) name.textContent = t("plan.months", { n: info.months, d: info.discount });
+    if (total) total.textContent = t("plan.total", { v: info.label });
+  }
+}
+
 function show(id) {
   $("dialog[open]")?.close();
   const dialog = $("#" + id);
   dialog.showModal();
   dialog.scrollTop = 0;
 }
+
 function notice(title, text) {
   $("#subject").textContent = title;
   $("#message").textContent = text;
   show("info");
 }
+
 function setTheme(dark) {
   document.documentElement.classList.toggle("dark", dark);
-  $("#theme span").textContent = dark ? "Modo claro" : "Modo noturno";
+  $("#theme-label").textContent = dark ? t("menu.light") : t("menu.dark");
 }
+
 function update() {
-  header.classList.toggle("solid", $("main").getBoundingClientRect().top < -56);
-  expand.hidden = bio.scrollHeight <= 84;
+  $("header").classList.toggle("solid", $("main").getBoundingClientRect().top < -56);
+  $("#expand").hidden = $("#bio").scrollHeight <= 84;
 }
+
 function setAuthMode(mode) {
   const signup = mode === "signup";
-  $("#auth-title").textContent = signup ? "Criar conta" : "Entrar para assinar";
-  $("#auth-submit").textContent = signup ? "CRIAR CONTA" : "ENTRAR";
+  $("#auth-title").textContent = signup ? t("auth.signup") : t("auth.login");
+  $("#auth-submit").textContent = signup ? t("auth.submitSignup") : t("auth.submitLogin");
   $("#auth-username").hidden = !signup;
   $("#auth-username").required = signup;
   $("#auth-password").autocomplete = signup ? "new-password" : "current-password";
   $("#auth-error").textContent = "";
-  $("#auth .switch").firstChild.textContent = signup
-    ? "Já tem conta? "
-    : "Não tem conta? ";
-  authToggle.textContent = signup ? "Entrar" : "Criar conta";
+  $("#auth-switch-text").textContent = signup ? t("auth.hasAccount") : t("auth.noAccount");
+  $("#auth-toggle").textContent = signup ? t("auth.toggleLogin") : t("auth.toggleSignup");
   authForm.dataset.mode = mode;
 }
+
 function syncAccount() {
-  const btn = $("#account");
+  const button = $("#account");
   if (user) {
-    btn.textContent = "@" + user.username + " · Sair";
-    delete btn.dataset.dialog;
+    button.querySelector("span").textContent = "@" + user.username + " · " + t("menu.logout");
+    delete button.dataset.dialog;
   } else {
-    btn.textContent = "Iniciar sessão";
-    btn.dataset.dialog = "subscribe";
+    button.querySelector("span").textContent = t("menu.login");
+    button.dataset.dialog = "subscribe";
   }
 }
+
 async function logout() {
   await fetch("/api/logout", { method: "POST" });
   user = null;
   syncAccount();
 }
-async function charge() {
-  clearInterval(poll);
-  qr.hidden = true;
-  qr.removeAttribute("src");
-  pixField.value = "";
-  copy.disabled = true;
-  $("#checkout-plan").textContent = "Gerando cobrança PIX…";
-  payStatus.textContent = "";
-  try {
-    const response = await fetch("/api/pix", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan }),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      payStatus.textContent = result.error || "Não foi possível gerar o PIX.";
-      return;
-    }
-    $("#checkout-plan").textContent =
-      "Assinatura de " + planNames[plan] + " — " + result.amount_label;
-    qr.src = result.qr;
-    qr.hidden = false;
-    pixField.value = result.pix;
-    copy.disabled = false;
-    payStatus.textContent = "Aguardando o pagamento do PIX…";
-    poll = setInterval(async () => {
-      try {
-        const check = await fetch("/api/pix/" + encodeURIComponent(result.id));
-        const status = await check.json();
-        if (status.status === "paid") {
-          clearInterval(poll);
-          payStatus.textContent = "Pagamento confirmado! Sua assinatura está ativa.";
-          copy.disabled = true;
-        }
-      } catch {}
-    }, 5000);
-  } catch {
-    payStatus.textContent = "Falha de conexão com o servidor.";
-  }
+
+function startAntifraud() {
+  if (!sdk || antifraudStarted) return;
+  antifraudStarted = true;
+  sdk.initAntifraud().catch(() => {});
 }
+
+function configureMethods() {
+  const brl = geo.currency === "BRL";
+  const pixButton = $('#methods [data-method="pix"]');
+  if (pixButton) pixButton.hidden = !brl;
+  if (!brl) method = "card";
+  for (const button of $$("#methods [data-method]"))
+    button.classList.toggle("active", button.dataset.method === method);
+  const card = method === "card";
+  $("#card-fields").hidden = !card;
+  for (const field of $$("#card-fields input")) field.disabled = !card;
+  const doc = payForm.elements.doc;
+  doc.hidden = !brl;
+  doc.disabled = !brl;
+  doc.required = brl && method === "pix";
+  $("#pay-submit").textContent = t("pay.submit", {
+    v: (geo.plans[plan] || {}).label || "",
+  });
+}
+
+function showCheckout() {
+  method = geo.currency === "BRL" ? "pix" : "card";
+  authForm.hidden = true;
+  checkout.hidden = false;
+  payForm.hidden = false;
+  $("#methods").hidden = false;
+  $("#pix-result").hidden = true;
+  payStatus.textContent = "";
+  $("#checkout-plan").textContent = planLabel() + " — " + ((geo.plans[plan] || {}).label || "");
+  configureMethods();
+  startAntifraud();
+}
+
+function showPix(result) {
+  payForm.hidden = true;
+  $("#methods").hidden = true;
+  $("#pix-result").hidden = false;
+  const code = (result.pix && result.pix.code) || "";
+  const svg = (result.pix && result.pix.svg) || "";
+  if (svg) {
+    qr.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    qr.hidden = false;
+  } else {
+    qr.removeAttribute("src");
+    qr.hidden = true;
+  }
+  pixField.value = code;
+  copy.disabled = !code;
+  copy.textContent = t("pay.copy");
+  pixStatus.textContent = t("pay.waiting");
+}
+
 async function renderSubscribe() {
   if (!user) {
-    clearInterval(poll);
     checkout.hidden = true;
     authForm.hidden = false;
     setAuthMode("login");
     return;
   }
-  authForm.hidden = true;
-  checkout.hidden = false;
-  await charge();
+  showCheckout();
 }
-if (localStorage.getItem("aviso")) cookies.remove();
+
+function splitExpiry(value) {
+  const digits = String(value || "").replace(/\D/g, "");
+  return [digits.slice(0, 2), digits.slice(2)].map((part) => part.padStart(2, "0"));
+}
+
+async function submitPay(event) {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(payForm));
+  const button = $("#pay-submit");
+  button.disabled = true;
+  payStatus.textContent = t("pay.processing");
+  try {
+    let body = {
+      plan,
+      method,
+      name: data.name,
+      phone: data.phone,
+      doc: data.doc,
+      fingerprint: deviceId(),
+    };
+    if (method === "card") {
+      if (!sdk) throw new Error(t("pay.sdkMissing"));
+      try {
+        await sdk.completeAntifraudProfile();
+      } catch {}
+      const [expMonth, expYear] = splitExpiry(data.cardExpiry);
+      const { cardToken } = await sdk.createToken({
+        holderName: data.name,
+        cardNumber: String(data.cardNumber || "").replace(/\D/g, ""),
+        cvv: String(data.cardCvv || "").replace(/\D/g, ""),
+        expMonth,
+        expYear,
+      });
+      let antifraud = "";
+      try {
+        antifraud = sdk.getAntifraudReference() || "";
+      } catch {}
+      body = { ...body, cardToken, antifraud };
+    }
+    const response = await fetch("/api/pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      payStatus.textContent = result.error || t("pay.failed");
+      return;
+    }
+    if (method === "pix") {
+      showPix(result);
+      return;
+    }
+    if (result.status === "paid") {
+      payStatus.textContent = t("pay.confirmed");
+      user = user ? { ...user, subscription: { status: "active" } } : user;
+    } else {
+      payStatus.textContent = t("pay.declined");
+    }
+  } catch (error) {
+    payStatus.textContent = error.message || t("pay.failed");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+if (localStorage.getItem("aviso")) $("#cookies").remove();
 setTheme(localStorage.getItem("tema") === "escuro");
 update();
 addEventListener("scroll", update, { passive: true });
 addEventListener("resize", update);
 document.fonts.ready.then(update);
+
+fetch("/api/geo")
+  .then((response) => response.json())
+  .then((data) => {
+    geo = data;
+    if (window.Cakto && geo.clientId) {
+      try {
+        sdk = new window.Cakto.CaktoSDK({ client_id: geo.clientId });
+      } catch {
+        sdk = null;
+      }
+    }
+    applyI18n();
+    renderPlans();
+  })
+  .catch(() => {});
+
 fetch("/api/me")
   .then((response) => response.json())
   .then((data) => {
@@ -147,9 +528,11 @@ fetch("/api/me")
     syncAccount();
   })
   .catch(() => {});
-authToggle.addEventListener("click", () =>
+
+$("#auth-toggle").addEventListener("click", () =>
   setAuthMode(authForm.dataset.mode === "signup" ? "login" : "signup"),
 );
+
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const mode = authForm.dataset.mode || "login";
@@ -164,85 +547,98 @@ authForm.addEventListener("submit", async (event) => {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
-    $("#auth-error").textContent = result.error || "Não foi possível continuar.";
+    $("#auth-error").textContent = result.error || t("pay.failed");
     return;
   }
   user = result.user;
   syncAccount();
   await renderSubscribe();
 });
+
+payForm.addEventListener("submit", submitPay);
+
 copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(pixField.value);
   } catch {
     pixField.select();
   }
-  copy.textContent = "CÓDIGO COPIADO!";
-  setTimeout(() => (copy.textContent = "COPIAR CÓDIGO PIX"), 1500);
+  copy.textContent = t("pay.copied");
+  setTimeout(() => (copy.textContent = t("pay.copy")), 1500);
 });
+
 document.addEventListener("click", async (event) => {
   const button = event.target.closest("button");
   if (!button) {
-    if (event.target.matches("dialog")) {
-      const box = event.target.getBoundingClientRect();
+    const dialog = event.target;
+    if (dialog.matches && dialog.matches("dialog")) {
+      const box = dialog.getBoundingClientRect();
       if (
         event.clientX < box.left ||
         event.clientX > box.right ||
         event.clientY < box.top ||
         event.clientY > box.bottom
       )
-        event.target.close();
+        dialog.close();
     }
     return;
   }
-  const d = button.dataset;
-  if (d.choice) {
-    cookies.remove();
-    localStorage.setItem("aviso", d.choice);
+  const data = button.dataset;
+  if (data.choice) {
+    $("#cookies").remove();
+    localStorage.setItem("aviso", data.choice);
     update();
   }
-  if ("top" in d) scrollTo({ top: 0, behavior: "smooth" });
-  if ("close" in d) button.closest("dialog").close();
-  if (d.info) notice(...info[d.info]);
+  if ("top" in data) scrollTo({ top: 0, behavior: "smooth" });
+  if ("close" in data) button.closest("dialog").close();
+  if (data.info) notice(t("info." + data.info), t("info." + data.info + "Text"));
+  if (data.method) {
+    method = data.method;
+    $("#pix-result").hidden = true;
+    payForm.hidden = false;
+    $("#methods").hidden = false;
+    payStatus.textContent = "";
+    configureMethods();
+    startAntifraud();
+  }
   if (button.id === "account" && user) {
     await logout();
-    notice("Sessão encerrada", "Você saiu da sua conta.");
+    notice(t("notice.logout"), t("notice.logoutText"));
     return;
   }
-  if (d.dialog) {
-    if (d.dialog === "subscribe") {
-      plan = d.plan || "1";
-      show(d.dialog);
+  if (data.dialog) {
+    if (data.dialog === "subscribe") {
+      plan = data.plan || "1";
+      show(data.dialog);
       await renderSubscribe();
       return;
     }
-    show(d.dialog);
+    show(data.dialog);
   }
   if (button.id === "theme") {
     const dark = !document.documentElement.classList.contains("dark");
     setTheme(dark);
     localStorage.setItem("tema", dark ? "escuro" : "claro");
   }
-  if (button === expand) {
-    const open = bio.classList.toggle("full");
-    expand.textContent = open ? "Menos informações" : "Mais informações";
-    expand.setAttribute("aria-expanded", open);
+  if (button.id === "expand") {
+    const open = $("#bio").classList.toggle("full");
+    button.textContent = t(open ? "profile.less" : "profile.more");
+    button.setAttribute("aria-expanded", open);
   }
-  if (d.count !== undefined) {
-    for (const tab of document.querySelectorAll(".tabs button"))
+  if (data.count !== undefined) {
+    for (const tab of $$(".tabs button"))
       tab.setAttribute("aria-pressed", tab === button);
-    $("#count").textContent = d.count;
-    $("#unlock").textContent =
-      button === button.parentElement.firstElementChild
-        ? "INSCREVA-TE PARA VER AS PUBLICAÇÕES DO UTILIZADOR"
-        : "INSCREVA-TE PARA VER A MÍDIA DO UTILIZADOR";
+    $("#count").textContent = data.count;
+    $("#unlock").textContent = t(
+      button === button.parentElement.firstElementChild ? "locked.posts" : "locked.media",
+    );
   }
-  if ("share" in d) {
+  if ("share" in data) {
     try {
       await navigator.clipboard.writeText(location.href);
-      notice("Link copiado", location.href);
+      notice(t("notice.copied"), location.href);
     } catch {
-      notice("Compartilhar perfil", location.href);
+      notice(t("notice.share"), location.href);
     }
   }
 });

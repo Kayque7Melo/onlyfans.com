@@ -8,20 +8,21 @@
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
 <link rel="stylesheet" href="/style.css">
 <link rel="preload" as="font" crossorigin href="/roboto-latin-wght-normal.woff2">
+<script defer src="https://cakto-sdk.pages.dev/cakto-sdk.min.js"></script>
 <script defer src="/site.js"></script>
 </head>
 <body>
 {{icons}}
 <div id="splash">{{i-logo-new}}</div>
 <div id="cookies">
-  <p>{{i-cookie}}Usamos cookies para o funcionamento deste site. Consulte nosso <button data-info="cookies">Aviso de Cookies</button> .</p>
-  <div><button data-choice="necessarios">SOMENTE COOKIES NECESSÁRIOS</button><button data-choice="todos" class="blue">ACEITAR TUDO</button></div>
+  <p>{{i-cookie}}<span data-i18n="cookies.text">Usamos cookies para o funcionamento deste site. Consulte nosso</span> <button data-info="cookies" data-i18n="cookies.link">Aviso de Cookies</button> .</p>
+  <div><button data-choice="necessarios" data-i18n="cookies.necessary">SOMENTE COOKIES NECESSÁRIOS</button><button data-choice="todos" class="blue" data-i18n="cookies.all">ACEITAR TUDO</button></div>
 </div>
 <div class="layout">
   <nav>
     <button aria-label="Perfil" data-dialog="menu"><span class="user">{{i-profile}}</span></button>
-    <button data-top aria-label="Página inicial">{{i-home}}<span>Página inicial</span></button>
-    <button data-dialog="menu" aria-label="Mais">{{i-menu-more}}<span>Mais</span></button>
+    <button data-top aria-label="Página inicial">{{i-home}}<span data-i18n="nav.home">Página inicial</span></button>
+    <button data-dialog="menu" aria-label="Mais">{{i-menu-more}}<span data-i18n="nav.more">Mais</span></button>
   </nav>
   <main>
     <header>
@@ -35,68 +36,88 @@
       <h2>{{NOME}}{{badge}}</h2>
       <p class="handle">@{{USUARIO}}<span class="status">{{STATUS}}</span></p>
       <div id="bio">{{bio}}</div>
-      <button id="expand" aria-controls="bio" aria-expanded="false">Mais informações</button>
+      <button id="expand" aria-controls="bio" aria-expanded="false" data-i18n="profile.more">Mais informações</button>
     </article>
     <section class="plans">
-      <h3>ASSINATURA</h3>
-      <button class="blue" data-dialog="subscribe" data-plan="1"><span>ASSINAR</span><span>{{monthly}}</span></button>
+      <h3 data-i18n="plan.title">ASSINATURA</h3>
+      <button class="blue" data-dialog="subscribe" data-plan="1"><span data-i18n="plan.subscribe">ASSINAR</span><span class="plan-monthly">{{monthly}}</span></button>
       <details open>
-        <summary>PACOTES DE ASSINATURA {{i-arrow-down}}</summary>
-        <button class="blue" data-dialog="subscribe" data-plan="3"><span>{{plan3}}</span><span>total de {{total3}}</span></button>
-        <button class="blue" data-dialog="subscribe" data-plan="6"><span>{{plan6}}</span><span>total de {{total6}}</span></button>
-        <button class="blue" data-dialog="subscribe" data-plan="12"><span>{{plan12}}</span><span>total de {{total12}}</span></button>
+        <summary><span data-i18n="plan.packages">PACOTES DE ASSINATURA</span> {{i-arrow-down}}</summary>
+        <button class="blue" data-dialog="subscribe" data-plan="3"><span class="plan-name">{{plan3}}</span><span class="plan-total">{{total3}}</span></button>
+        <button class="blue" data-dialog="subscribe" data-plan="6"><span class="plan-name">{{plan6}}</span><span class="plan-total">{{total6}}</span></button>
+        <button class="blue" data-dialog="subscribe" data-plan="12" disabled><span class="plan-name">{{plan12}}</span><span class="plan-total">{{total12}}</span></button>
       </details>
     </section>
     <div class="tabs">
-      <button aria-pressed="true" data-count="{{POSTAGENS}}">{{POSTAGENS}} POSTAGEM</button>
-      <button aria-pressed="false" data-count="{{MIDIAS}}">{{MIDIAS}} MÍDIA</button>
+      <button aria-pressed="true" data-count="{{POSTAGENS}}">{{POSTAGENS}} <span data-i18n="tab.posts">POSTAGEM</span></button>
+      <button aria-pressed="false" data-count="{{MIDIAS}}">{{MIDIAS}} <span data-i18n="tab.media">MÍDIA</span></button>
     </div>
     <section class="locked">
       <div class="watermark">{{i-logo-new-icon}}</div>
       {{i-locked}}
       <div class="panel">
         <div>{{i-post2}}<span id="count">{{POSTAGENS}}</span> • {{i-image}}<span title="Fotos">{{FOTOS}}</span> • {{i-video}}<span title="Vídeos">{{VIDEOS}}</span>{{i-locked}}</div>
-        <button class="blue" id="unlock" data-dialog="subscribe" data-plan="1">INSCREVA-TE PARA VER AS PUBLICAÇÕES DO UTILIZADOR</button>
+        <button class="blue" id="unlock" data-dialog="subscribe" data-plan="1" data-i18n="locked.posts">INSCREVA-TE PARA VER AS PUBLICAÇÕES DO UTILIZADOR</button>
       </div>
     </section>
   </main>
   <aside>
-    <div class="panel"><h3>ASSINATURA</h3><button class="blue" data-dialog="subscribe" data-plan="1"><span>ASSINAR</span><span>{{monthly}}</span></button></div>
-    <footer><button data-info="privacy">Privacidade</button> • <button data-info="cookies">Aviso de Cookies</button><br><button data-info="terms">Termos de Serviço</button></footer>
+    <div class="panel"><h3 data-i18n="plan.title">ASSINATURA</h3><button class="blue" data-dialog="subscribe" data-plan="1"><span data-i18n="plan.subscribe">ASSINAR</span><span class="plan-monthly">{{monthly}}</span></button></div>
+    <footer><button data-info="privacy" data-i18n="footer.privacy">Privacidade</button> • <button data-info="cookies" data-i18n="footer.cookies">Aviso de Cookies</button><br><button data-info="terms" data-i18n="footer.terms">Termos de Serviço</button></footer>
   </aside>
 </div>
 <button class="help" data-info="help" aria-label="Ajuda">{{i-support}}</button>
 <dialog id="menu" aria-label="Mais">
   <div class="row"><span class="user">{{i-profile}}</span><button data-close aria-label="Fechar">{{i-close}}</button></div>
-  <button data-info="help">{{i-support}}Ajuda e suporte</button>
-  <button id="theme">{{i-theme-dark}}<span>Modo noturno</span></button>
-  <button data-info="language">{{i-language}}Português{{i-arrow-down}}</button>
-  <button id="account" data-dialog="subscribe">{{i-profile}}Iniciar sessão</button>
+  <button data-info="help">{{i-support}}<span data-i18n="menu.help">Ajuda e suporte</span></button>
+  <button id="theme">{{i-theme-dark}}<span id="theme-label" data-i18n="menu.dark">Modo noturno</span></button>
+  <button data-info="language">{{i-language}}<span id="lang-label">Português</span>{{i-arrow-down}}</button>
+  <button id="account" data-dialog="subscribe">{{i-profile}}<span id="account-label" data-i18n="menu.login">Iniciar sessão</span></button>
 </dialog>
 <dialog id="subscribe" aria-label="Assinatura">
   <img class="cover" src="/{{CAPA}}" alt="">
   <div class="identity"><img class="avatar" src="/{{AVATAR}}" alt=""><div><h2>{{NOME}}{{badge}}</h2><p class="handle">@{{USUARIO}}</p></div></div>
   <div class="benefits">
-    <h3>SUBSCREVA E OBTENHA ESTES BENEFÍCIOS:</h3>
-    <p>Acesso total ao conteúdo deste usuário</p><p>Mensagem direta com este usuário</p><p>Cancele sua assinatura a qualquer momento</p>
+    <h3 data-i18n="sub.title">SUBSCREVA E OBTENHA ESTES BENEFÍCIOS:</h3>
+    <p data-i18n="sub.b1">Acesso total ao conteúdo deste usuário</p><p data-i18n="sub.b2">Mensagem direta com este usuário</p><p data-i18n="sub.b3">Cancele sua assinatura a qualquer momento</p>
   </div>
   <form id="auth" class="preview">
     <strong id="auth-title">Entrar para assinar</strong>
-    <input id="auth-username" name="username" type="text" autocomplete="username" placeholder="Nome de usuário" hidden>
-    <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="E-mail" required>
-    <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <input id="auth-username" name="username" type="text" autocomplete="username" data-i18n-ph="auth.username" placeholder="Nome de usuário" hidden>
+    <input id="auth-email" name="email" type="email" autocomplete="email" data-i18n-ph="auth.email" placeholder="E-mail" required>
+    <input id="auth-password" name="password" type="password" autocomplete="current-password" data-i18n-ph="auth.password" placeholder="Senha" required>
     <button class="blue" id="auth-submit" type="submit">ENTRAR</button>
     <p id="auth-error"></p>
-    <p class="switch">Não tem conta? <button id="auth-toggle" type="button">Criar conta</button></p>
+    <p class="switch"><span id="auth-switch-text">Não tem conta? </span><button id="auth-toggle" type="button">Criar conta</button></p>
   </form>
   <div id="checkout" class="preview" hidden>
-    <strong id="checkout-plan">Pagamento via PIX</strong>
-    <img id="qr" alt="QR Code PIX" hidden>
-    <input id="pix" readonly placeholder="Código PIX copia e cola">
-    <button class="blue" id="copy" type="button" disabled>COPIAR CÓDIGO PIX</button>
-    <p id="pay-status"></p>
+    <strong id="checkout-plan"></strong>
+    <div class="methods" id="methods">
+      <button type="button" class="method" data-method="pix"><span class="method-name" data-i18n="pay.pix">PIX</span><span class="method-hint" data-i18n="pay.pixHint">Aprovação imediata</span></button>
+      <button type="button" class="method" data-method="card"><span class="method-name" data-i18n="pay.card">Cartão de Crédito</span><span class="method-hint" data-i18n="pay.cardHint">Pague em segundos</span></button>
+    </div>
+    <form id="pay">
+      <input name="name" type="text" autocomplete="name" data-i18n-ph="pay.name" placeholder="Nome completo" required>
+      <input name="phone" type="tel" autocomplete="tel" data-i18n-ph="pay.phone" placeholder="Telefone (WhatsApp)" required>
+      <input name="doc" type="text" inputmode="numeric" autocomplete="off" data-i18n-ph="pay.doc" placeholder="CPF" hidden>
+      <div id="card-fields" hidden>
+        <input name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" data-i18n-ph="pay.cardNumber" placeholder="Número do cartão" required>
+        <div class="row2">
+          <input name="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" data-i18n-ph="pay.expiry" placeholder="MM/AA" required>
+          <input name="cardCvv" type="text" inputmode="numeric" autocomplete="cc-csc" data-i18n-ph="pay.cvv" placeholder="CVV" required>
+        </div>
+      </div>
+      <button class="blue" id="pay-submit" type="submit">PAGAR</button>
+      <p id="pay-status"></p>
+    </form>
+    <div id="pix-result" hidden>
+      <img id="qr" alt="QR Code PIX">
+      <input id="pix" readonly data-i18n-ph="pay.pixCode" placeholder="PIX copia e cola">
+      <button class="blue" id="copy" type="button" disabled data-i18n="pay.copy">COPIAR CÓDIGO PIX</button>
+      <p id="pix-status"></p>
+    </div>
   </div>
-  <button data-close>FECHAR</button>
+  <button data-close data-i18n="close">FECHAR</button>
 </dialog>
-<dialog id="info" aria-labelledby="subject"><h2 id="subject"></h2><p id="message"></p><button data-close>FECHAR</button></dialog>
+<dialog id="info" aria-labelledby="subject"><h2 id="subject"></h2><p id="message"></p><button data-close data-i18n="close">FECHAR</button></dialog>
 </body></html>
