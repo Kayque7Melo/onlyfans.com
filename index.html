@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{{NOME}} · Club</title>
-<link rel="icon" type="image/png" href="/{{AVATAR}}">
-<link rel="apple-touch-icon" href="/{{AVATAR}}">
+<title>{{TITULO}}</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="preload" as="font" crossorigin href="/roboto-latin-wght-normal.woff2">
 <script defer src="https://cakto-sdk.pages.dev/cakto-sdk.min.js"></script>
@@ -130,7 +130,7 @@
     <form id="pay">
       <label for="payer-name" data-i18n="pay.name">Nome completo</label>
       <input id="payer-name" name="name" type="text" autocomplete="name" data-i18n-ph="pay.name" placeholder="Nome completo" required>
-      <input name="phone" type="tel" autocomplete="tel" data-i18n-ph="pay.phone" placeholder="Telefone (WhatsApp)" required>
+      <input name="phone" type="tel" autocomplete="tel" data-i18n-ph="pay.phone" placeholder="Telefone (WhatsApp)">
       <input name="doc" type="text" inputmode="numeric" autocomplete="off" data-i18n-ph="pay.doc" placeholder="CPF" hidden>
       <div id="card-fields" hidden>
         <input name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" data-i18n-ph="pay.cardNumber" placeholder="Número do cartão" required>
