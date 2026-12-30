@@ -82,6 +82,41 @@ summary:focus-visible {
 .help:hover {
   background: #009ddd;
 }
+#splash {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  z-index: 10;
+  animation: hide 0.35s ease-out 3s forwards;
+}
+#splash svg {
+  width: min(86vw, 950px, 240vh);
+  height: auto;
+  aspect-ratio: 19 / 4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #splash svg {
+    animation: logo-pulse 2.6s ease-in-out;
+  }
+}
+@keyframes logo-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.94);
+    opacity: 0.72;
+  }
+}
+@keyframes hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 #cookies {
   display: flex;
   justify-content: center;
