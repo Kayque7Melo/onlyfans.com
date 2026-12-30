@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+*.zip
+/Assents/
+/public/perfil.png
+node_modules/

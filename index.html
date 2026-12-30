@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITULO}}</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/favicon.png?v=2">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" as="font" crossorigin href="/roboto-latin-wght-normal.woff2">
+<script defer src="/app.js"></script>
+</head>
+<body>
+{{icons}}
+<div id="splash">{{i-logo-new}}</div>
+<div id="cookies">
+  <p>{{i-cookie}}Usamos cookies para o funcionamento deste site. Consulte nosso <button data-info="cookies">Aviso de Cookies</button> .</p>
+  <div><button data-choice="necessarios">SOMENTE COOKIES NECESSÁRIOS</button><button data-choice="todos" class="blue">ACEITAR TUDO</button></div>
+</div>
+<div class="layout">
+  <nav>
+    <button aria-label="Perfil" data-dialog="menu"><span class="user">{{i-profile}}</span></button>
+    <button data-top aria-label="Página inicial">{{i-home}}<span>Página inicial</span></button>
+    <button data-dialog="menu" aria-label="Mais">{{i-menu-more}}<span>Mais</span></button>
+  </nav>
+  <main>
+    <header>
+      <button data-top aria-label="Voltar ao início">{{i-back}}</button>
+      <div><h1>{{NOME}}{{badge}}</h1><p>{{i-image}} <b title="Fotos">{{FOTOS}}</b> <em>•</em> {{i-video}} <b title="Vídeos">{{VIDEOS}}</b> <em>•</em> {{i-like}} <b title="Reações">{{REACOES}}</b></p></div>
+      <button data-share aria-label="Compartilhar">{{i-share}}</button>
+    </header>
+    <img class="cover" src="/{{CAPA}}" alt="">
+    <article>
+      <div class="row"><img class="avatar" src="/{{AVATAR}}" alt="{{NOME}}"><button class="share" data-share aria-label="Compartilhar perfil">{{i-share}}</button></div>
+      <h2>{{NOME}}{{badge}}</h2>
+      <p class="handle">@{{USUARIO}}<span class="status">{{STATUS}}</span></p>
+      <div id="bio">{{bio}}</div>
+      <button id="expand" aria-controls="bio" aria-expanded="false">Mais informações</button>
+    </article>
+    <section class="plans">
+      <h3>ASSINATURA</h3>
+      <button class="blue" data-dialog="subscribe"><span>ASSINAR</span><span>{{monthly}}</span></button>
+      <details open>
+        <summary>PACOTES DE ASSINATURA {{i-arrow-down}}</summary>
+        <button class="blue" data-dialog="subscribe"><span>{{plan3}}</span><span>total de {{total3}}</span></button>
+        <button class="blue" data-dialog="subscribe"><span>{{plan6}}</span><span>total de {{total6}}</span></button>
+        <button class="blue" data-dialog="subscribe"><span>{{plan12}}</span><span>total de {{total12}}</span></button>
+      </details>
+    </section>
+    <div class="tabs">
+      <button aria-pressed="true" data-count="{{POSTAGENS}}">{{POSTAGENS}} POSTAGEM</button>
+      <button aria-pressed="false" data-count="{{MIDIAS}}">{{MIDIAS}} MÍDIA</button>
+    </div>
+    <section class="locked">
+      <div class="watermark">{{i-logo-new-icon}}</div>
+      {{i-locked}}
+      <div class="panel">
+        <div>{{i-post2}}<span id="count">{{POSTAGENS}}</span> • {{i-image}}<span title="Fotos">{{FOTOS}}</span> • {{i-video}}<span title="Vídeos">{{VIDEOS}}</span>{{i-locked}}</div>
+        <button class="blue" id="unlock" data-dialog="subscribe">INSCREVA-TE PARA VER AS PUBLICAÇÕES DO UTILIZADOR</button>
+      </div>
+    </section>
+  </main>
+  <aside>
+    <div class="panel"><h3>ASSINATURA</h3><button class="blue" data-dialog="subscribe"><span>ASSINAR</span><span>{{monthly}}</span></button></div>
+    <footer><button data-info="privacy">Privacidade</button> • <button data-info="cookies">Aviso de Cookies</button><br><button data-info="terms">Termos de Serviço</button></footer>
+  </aside>
+</div>
+<button class="help" data-info="help" aria-label="Ajuda">{{i-support}}</button>
+<dialog id="menu" aria-label="Mais">
+  <div class="row"><span class="user">{{i-profile}}</span><button data-close aria-label="Fechar">{{i-close}}</button></div>
+  <button data-info="help">{{i-support}}Ajuda e suporte</button>
+  <button id="theme">{{i-theme-dark}}<span>Modo noturno</span></button>
+  <button data-info="language">{{i-language}}Português{{i-arrow-down}}</button>
+  <button data-dialog="subscribe">{{i-profile}}Iniciar sessão</button>
+</dialog>
+<dialog id="subscribe" aria-label="Prévia da assinatura">
+  <img class="cover" src="/{{CAPA}}" alt="">
+  <div class="identity"><img class="avatar" src="/{{AVATAR}}" alt=""><div><h2>{{NOME}}{{badge}}</h2><p class="handle">@{{USUARIO}}</p></div></div>
+  <div class="benefits">
+    <h3>SUBSCREVA E OBTENHA ESTES BENEFÍCIOS:</h3>
+    <p>Acesso total ao conteúdo deste usuário</p><p>Mensagem direta com este usuário</p><p>Cancele sua assinatura a qualquer momento</p>
+  </div>
+  <div class="preview">
+    <strong>Faça login para se inscrever</strong>
+    <div class="email">E-mail</div>
+    <button disabled>PRÓXIMO</button>
+    <p>Prévia local · Login e pagamentos desativados.<br><span id="selected"></span></p>
+    <button disabled>Inscreva-se no OnlyFans</button>
+    <button disabled class="social"><b>𝕏</b>LOGIN COM X</button>
+    <button disabled class="social google"><b>G</b>INICIAR SESSÃO COM O GOOGLE</button>
+  </div>
+  <button data-close>FECHAR</button>
+</dialog>
+<dialog id="info" aria-labelledby="subject"><h2 id="subject"></h2><p id="message"></p><button data-close>FECHAR</button></dialog>
+</body></html>
