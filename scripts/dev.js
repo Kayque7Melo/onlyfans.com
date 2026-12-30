@@ -30,7 +30,7 @@ const files = new Map();
 for (const file of [
   "style.css",
   "favicon.png",
-  "app.js",
+  "site.js",
   "roboto-latin-wght-normal.woff2",
   config.CAPA,
   config.AVATAR,
